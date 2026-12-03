@@ -107,7 +107,7 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
       - name: Comment PR
-        uses: meysam81/comment-pr@d3fad6d2e54b4c12f144fe3d454dca0e89bb1885 # main
+        uses: meysam81/comment-pr@1b3b8016fd23c9128ed5a573a6a7d8f8daf58c79 # main
         with:
           title: "# Live preview"
           content: |
