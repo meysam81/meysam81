@@ -117,9 +117,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: github-pages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -154,6 +152,20 @@ jobs:
         with:
           name: github-actions-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
+
+  # Deploys from its own job: in the job that uploads the artifact,
+  # deploy-pages can list the run's artifacts before the fresh upload is
+  # visible and fail with "No artifacts named ... were found".
+  pages:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         name: Deploy to GitHub Pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
