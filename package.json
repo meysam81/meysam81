@@ -28,7 +28,7 @@
     "ky": "^2.0.0",
     "oxlint": "^1.57.0",
     "prettier": "^3.8.1",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-astro": "^1.0.0",
     "typescript": "^6.0.2",
     "vite": "^8.0.3",
     "vite-plugin-compression2": "^2.5.3",
