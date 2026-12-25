@@ -1,3 +1,4 @@
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import vue from "@astrojs/vue";
@@ -60,10 +61,14 @@ export default defineConfig({
         },
       },
     },
-    playformCompress(),
+    // csso deletes the range-syntax media queries Vite 8 writes
+    // (`width<=768px`): the build stays green and the site loses its breakpoints.
+    playformCompress({ CSS: false }),
   ],
   markdown: {
-    rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
+    processor: unified({
+      rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
+    }),
   },
   prefetch: {
     prefetchAll: true,
@@ -92,6 +97,16 @@ export default defineConfig({
       external: ["/pagefind/pagefind.js"],
       minify: "esbuild",
       cssMinify: true,
+      // Astro 7 minifies CSS for the newest browsers only, which drops
+      // -webkit-backdrop-filter: Safari before 18 needs it for the blurred
+      // header. These are Vite's default targets.
+      cssTarget: [
+        "chrome111",
+        "edge111",
+        "firefox114",
+        "safari16.4",
+        "ios16.4",
+      ],
       cssCodeSplit: true,
       rollupOptions: {
         output: {
