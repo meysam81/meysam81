@@ -1,3 +1,4 @@
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import vue from "@astrojs/vue";
@@ -60,10 +61,14 @@ export default defineConfig({
         },
       },
     },
-    playformCompress(),
+    // csso deletes the range-syntax media queries Vite 8 writes
+    // (`width<=768px`): the build stays green and the site loses its breakpoints.
+    playformCompress({ CSS: false }),
   ],
   markdown: {
-    rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
+    processor: unified({
+      rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
+    }),
   },
   prefetch: {
     prefetchAll: true,
@@ -91,7 +96,19 @@ export default defineConfig({
     build: {
       external: ["/pagefind/pagefind.js"],
       minify: "esbuild",
-      cssMinify: true,
+      // Astro 7 minifies CSS for the newest browsers only. That drops
+      // -webkit-backdrop-filter, which Safari before 18 needs for the blurred
+      // header, and it writes media and container queries in range syntax,
+      // (width <= 768px), which Safari before 16.4 ignores. esbuild lowers only
+      // what a target lacks, so name the newest Safari without range queries.
+      cssMinify: "esbuild",
+      cssTarget: [
+        "chrome111",
+        "edge111",
+        "firefox114",
+        "safari16.2",
+        "ios16.2",
+      ],
       cssCodeSplit: true,
       rollupOptions: {
         output: {
