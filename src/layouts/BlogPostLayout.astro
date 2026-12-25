@@ -97,7 +97,8 @@ var fullURL = canonicalURL.toString();
     data-loading="lazy"
     crossorigin="anonymous"
     defer
-    async></script>
+    async
+  ></script>
 
   <script>
     function initScrollSpy() {
@@ -254,26 +255,21 @@ var fullURL = canonicalURL.toString();
           <div class="meta-divider">•</div>
           <div class="meta-item">
             <span class="meta-label">Published</span>
-            <time datetime={pubDate.toISOString()} class="meta-value"
-              >{formattedPubDate}</time
-            >
+            <time datetime={pubDate.toISOString()} class="meta-value">
+              {formattedPubDate}
+            </time>
           </div>
-          {
-            formattedUpdatedDate && (
-              <>
-                <div class="meta-divider">•</div>
-                <div class="meta-item">
-                  <span class="meta-label">Updated</span>
-                  <time
-                    datetime={updatedDate!.toISOString()}
-                    class="meta-value"
-                  >
-                    {formattedUpdatedDate}
-                  </time>
-                </div>
-              </>
-            )
-          }
+          {formattedUpdatedDate && (
+            <>
+              <div class="meta-divider">•</div>
+              <div class="meta-item">
+                <span class="meta-label">Updated</span>
+                <time datetime={updatedDate!.toISOString()} class="meta-value">
+                  {formattedUpdatedDate}
+                </time>
+              </div>
+            </>
+          )}
           <div class="meta-divider">•</div>
           <div class="meta-item">
             <svg
@@ -290,45 +286,41 @@ var fullURL = canonicalURL.toString();
             </svg>
             <span class="meta-value">{readingTime} min read</span>
           </div>
-          {
-            pageViews !== undefined && pageViews > 0 && (
-              <>
-                <div class="meta-divider">•</div>
-                <div class="meta-item">
-                  <svg
-                    class="meta-icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  <span class="meta-value">
-                    {pageViews.toLocaleString()} views
-                  </span>
-                </div>
-              </>
-            )
-          }
+          {pageViews !== undefined && pageViews > 0 && (
+            <>
+              <div class="meta-divider">•</div>
+              <div class="meta-item">
+                <svg
+                  class="meta-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span class="meta-value">
+                  {pageViews.toLocaleString()} views
+                </span>
+              </div>
+            </>
+          )}
         </div>
 
-        {
-          tags.length > 0 && (
-            <div class="post-tags">
-              {tags.map(function mapTags(tag) {
-                return (
-                  <a href={`/blog/tags/${tag}`} class="tag">
-                    {tag}
-                  </a>
-                );
-              })}
-            </div>
-          )
-        }
+        {tags.length > 0 && (
+          <div class="post-tags">
+            {tags.map(function mapTags(tag) {
+              return (
+                <a href={`/blog/tags/${tag}`} class="tag">
+                  {tag}
+                </a>
+              );
+            })}
+          </div>
+        )}
       </header>
 
       <TableOfContents
@@ -343,112 +335,108 @@ var fullURL = canonicalURL.toString();
 
       {seriesInfo && <SeriesNav seriesInfo={seriesInfo} />}
 
-      {
-        references && references.length > 0 && (
-          <aside class="references-section" id="references">
-            <h2 class="references-title">
-              <svg
-                class="references-icon"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-                <polyline points="13 2 13 9 20 9" />
-              </svg>
-              References & Further Reading
-            </h2>
-            <p class="references-intro">
-              Want to dive deeper? Here are the sources and additional resources
-              that informed this article.
-            </p>
-            <ul class="references-list">
-              {references.map(function mapReferences(ref) {
-                return (
-                  <li class="reference-item">
-                    <a
-                      href={ref.url}
-                      class="reference-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
+      {references && references.length > 0 && (
+        <aside class="references-section" id="references">
+          <h2 class="references-title">
+            <svg
+              class="references-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+              <polyline points="13 2 13 9 20 9" />
+            </svg>
+            References & Further Reading
+          </h2>
+          <p class="references-intro">
+            Want to dive deeper? Here are the sources and additional resources
+            that informed this article.
+          </p>
+          <ul class="references-list">
+            {references.map(function mapReferences(ref) {
+              return (
+                <li class="reference-item">
+                  <a
+                    href={ref.url}
+                    class="reference-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="reference-title">{ref.title}</span>
+                    <svg
+                      class="external-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
                     >
-                      <span class="reference-title">{ref.title}</span>
-                      <svg
-                        class="external-icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                    </a>
-                    {ref.description && (
-                      <p class="reference-description">{ref.description}</p>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </aside>
-        )
-      }
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                  {ref.description && (
+                    <p class="reference-description">{ref.description}</p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
+      )}
 
-      {
-        relatedPosts && relatedPosts.length > 0 && (
-          <aside class="related-section" id="related-reading">
-            <h2 class="related-title">
-              <svg
-                class="related-icon"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-              Related Reading
-            </h2>
-            <p class="related-intro">
-              Explore more articles on similar topics from this blog.
-            </p>
-            <ul class="related-list">
-              {relatedPosts.map(function mapRelatedPosts(post) {
-                return (
-                  <li class="related-item">
-                    <a href={`/blog/${post.slug}`} class="related-link">
-                      <span class="related-post-title">{post.data.title}</span>
-                      <svg
-                        class="arrow-icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </a>
-                    <p class="related-description">{post.data.description}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </aside>
-        )
-      }
+      {relatedPosts && relatedPosts.length > 0 && (
+        <aside class="related-section" id="related-reading">
+          <h2 class="related-title">
+            <svg
+              class="related-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Related Reading
+          </h2>
+          <p class="related-intro">
+            Explore more articles on similar topics from this blog.
+          </p>
+          <ul class="related-list">
+            {relatedPosts.map(function mapRelatedPosts(post) {
+              return (
+                <li class="related-item">
+                  <a href={`/blog/${post.slug}`} class="related-link">
+                    <span class="related-post-title">{post.data.title}</span>
+                    <svg
+                      class="arrow-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </a>
+                  <p class="related-description">{post.data.description}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
+      )}
 
       <div class="newsletter-cta">
         <Newsletter variant="section" />

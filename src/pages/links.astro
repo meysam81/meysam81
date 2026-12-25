@@ -215,36 +215,32 @@ const links = {
       <div class="links-section">
         <h2 class="section-title">📫 Primary Links</h2>
         <div class="links-grid">
-          {
-            links.primary.map((link) => (
-              <a
-                href={link.url}
-                target={link.url.startsWith("http") ? "_blank" : undefined}
-                rel={
-                  link.url.startsWith("http")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                class="link-card"
+          {links.primary.map((link) => (
+            <a
+              href={link.url}
+              target={link.url.startsWith("http") ? "_blank" : undefined}
+              rel={
+                link.url.startsWith("http") ? "noopener noreferrer" : undefined
+              }
+              class="link-card"
+            >
+              <div class="link-info">
+                <h3>{link.title}</h3>
+                <p>{link.description}</p>
+              </div>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
               >
-                <div class="link-info">
-                  <h3>{link.title}</h3>
-                  <p>{link.description}</p>
-                </div>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
-            ))
-          }
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          ))}
         </div>
       </div>
 
@@ -252,64 +248,60 @@ const links = {
       <div class="links-section">
         <h2 class="section-title">🌐 More Social</h2>
         <div class="links-grid">
-          {
-            links.social.map((link) => (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-card"
+          {links.social.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-card"
+            >
+              <div class="link-info">
+                <h3>{link.title}</h3>
+                <p>{link.description}</p>
+              </div>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
               >
-                <div class="link-info">
-                  <h3>{link.title}</h3>
-                  <p>{link.description}</p>
-                </div>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
-            ))
-          }
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          ))}
         </div>
       </div>
       <!-- Referrals -->
       <div class="links-section">
         <h2 class="section-title">🎁 Referral Links (You Get Benefits Too!)</h2>
         <div class="links-grid">
-          {
-            links.referrals.map((link) => (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-card"
+          {links.referrals.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-card"
+            >
+              <div class="link-info">
+                <h3>{link.title}</h3>
+                <p>{link.description}</p>
+              </div>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
               >
-                <div class="link-info">
-                  <h3>{link.title}</h3>
-                  <p>{link.description}</p>
-                </div>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
-            ))
-          }
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          ))}
         </div>
       </div>
 
@@ -317,72 +309,66 @@ const links = {
       <div class="links-section">
         <h2 class="section-title">💖 Support My Work</h2>
         <div class="links-grid">
-          {
-            links.support.map((link) => (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-card"
-              >
-                <div class="link-info">
-                  <h3>{link.title}</h3>
-                  <p>{link.description}</p>
-                </div>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
-            ))
-          }
-          {
-            links.payment.map((link) => (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-card"
-              >
-                <div class="link-info">
-                  <h3>{link.title}</h3>
-                  <p>{link.description}</p>
-                </div>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
-            ))
-          }
-          {
-            links.crypto.map((link) => (
-              <div class="link-card crypto-card">
-                <div class="link-info">
-                  <h3>{link.title}</h3>
-                  <p class="crypto-address">{link.description}</p>
-                </div>
-                <CopyButton
-                  text={link.description}
-                  label={`Copy ${link.title} address`}
-                />
+          {links.support.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-card"
+            >
+              <div class="link-info">
+                <h3>{link.title}</h3>
+                <p>{link.description}</p>
               </div>
-            ))
-          }
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          ))}
+          {links.payment.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-card"
+            >
+              <div class="link-info">
+                <h3>{link.title}</h3>
+                <p>{link.description}</p>
+              </div>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          ))}
+          {links.crypto.map((link) => (
+            <div class="link-card crypto-card">
+              <div class="link-info">
+                <h3>{link.title}</h3>
+                <p class="crypto-address">{link.description}</p>
+              </div>
+              <CopyButton
+                text={link.description}
+                label={`Copy ${link.title} address`}
+              />
+            </div>
+          ))}
         </div>
       </div>
 

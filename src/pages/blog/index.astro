@@ -42,68 +42,62 @@ var allTags = getAllTags(publishedPosts);
 
       <TagsFilter tags={allTags} class="mb-xl" />
 
-      {
-        featuredPosts.length > 0 && (
-          <div class="featured-section mb-xl">
-            <h2 class="section-label">Featured Posts</h2>
-            <div class="grid grid-cols-1">
-              {featuredPosts.map(function mapFeatured(post) {
-                var postSlug = getPostSlug(post);
-                return (
-                  <ContentCard
-                    title={post.data.title}
-                    description={post.data.description}
-                    url={"/blog/" + postSlug}
-                    badge={formatDate(post.data.pubDate)}
-                    featured={true}
-                    linkText="Read Article"
-                    variant="blog"
-                    tags={post.data.tags}
-                    readingTime={formatReadingTime(post.body)}
-                  />
-                );
-              })}
-            </div>
+      {featuredPosts.length > 0 && (
+        <div class="featured-section mb-xl">
+          <h2 class="section-label">Featured Posts</h2>
+          <div class="grid grid-cols-1">
+            {featuredPosts.map(function mapFeatured(post) {
+              var postSlug = getPostSlug(post);
+              return (
+                <ContentCard
+                  title={post.data.title}
+                  description={post.data.description}
+                  url={"/blog/" + postSlug}
+                  badge={formatDate(post.data.pubDate)}
+                  featured={true}
+                  linkText="Read Article"
+                  variant="blog"
+                  tags={post.data.tags}
+                  readingTime={formatReadingTime(post.body)}
+                />
+              );
+            })}
           </div>
-        )
-      }
+        </div>
+      )}
 
       <div class="posts-section">
         <h2 class="section-label">All Posts</h2>
         <div class="grid grid-cols-3 gap-8" id="posts-grid">
-          {
-            regularPosts.map(function mapRegular(post) {
-              var postSlug = getPostSlug(post);
-              return (
-                <div class="post-item">
-                  <ContentCard
-                    title={post.data.title}
-                    description={post.data.description}
-                    url={"/blog/" + postSlug}
-                    badge={formatDate(post.data.pubDate)}
-                    linkText="Read Article"
-                    variant="blog"
-                    tags={post.data.tags}
-                    readingTime={formatReadingTime(post.body)}
-                  />
-                </div>
-              );
-            })
-          }
+          {regularPosts.map(function mapRegular(post) {
+            var postSlug = getPostSlug(post);
+            return (
+              <div class="post-item">
+                <ContentCard
+                  title={post.data.title}
+                  description={post.data.description}
+                  url={"/blog/" + postSlug}
+                  badge={formatDate(post.data.pubDate)}
+                  linkText="Read Article"
+                  variant="blog"
+                  tags={post.data.tags}
+                  readingTime={formatReadingTime(post.body)}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {
-        publishedPosts.length === 0 && (
-          <div class="empty-state">
-            <h3>No posts yet</h3>
-            <p>
-              Check back soon for customer discovery insights and technical
-              content.
-            </p>
-          </div>
-        )
-      }
+      {publishedPosts.length === 0 && (
+        <div class="empty-state">
+          <h3>No posts yet</h3>
+          <p>
+            Check back soon for customer discovery insights and technical
+            content.
+          </p>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>

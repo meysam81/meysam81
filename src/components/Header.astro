@@ -12,23 +12,24 @@ var navItems = [
 
 <header class="header">
   <nav class="nav container">
-    <a href="/" class="logo"> Meysam </a>
+    <a href="/" class="logo">
+      {" "}
+      Meysam{" "}
+    </a>
 
     <!-- Desktop nav (uses shared navItems) -->
     <div class="nav-links desktop-nav">
-      {
-        navItems.map(function renderNavItem(item) {
-          return item.isButton ? (
-            <a href={item.href} class="btn btn-primary btn-sm">
-              {item.label}
-            </a>
-          ) : (
-            <a href={item.href} class="nav-link">
-              {item.label}
-            </a>
-          );
-        })
-      }
+      {navItems.map(function renderNavItem(item) {
+        return item.isButton ? (
+          <a href={item.href} class="btn btn-primary btn-sm">
+            {item.label}
+          </a>
+        ) : (
+          <a href={item.href} class="nav-link">
+            {item.label}
+          </a>
+        );
+      })}
     </div>
 
     <!-- Mobile nav (Vue island) -->

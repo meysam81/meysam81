@@ -42,19 +42,17 @@ var classes = [
   .join(" ");
 ---
 
-{
-  href ? (
-    <a
-      class={classes}
-      href={href}
-      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      {...attrs}
-    >
-      <slot />
-    </a>
-  ) : (
-    <button class={classes} type={type} {...attrs}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a
+    class={classes}
+    href={href}
+    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+    {...attrs}
+  >
+    <slot />
+  </a>
+) : (
+  <button class={classes} type={type} {...attrs}>
+    <slot />
+  </button>
+)}

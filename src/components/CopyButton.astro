@@ -47,16 +47,14 @@ const {
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
   </span>
-  {
-    variant === "text" && (
-      <>
-        <span class="copy-button__label copy-button__label--default">Copy</span>
-        <span class="copy-button__label copy-button__label--success">
-          Copied!
-        </span>
-      </>
-    )
-  }
+  {variant === "text" && (
+    <>
+      <span class="copy-button__label copy-button__label--default">Copy</span>
+      <span class="copy-button__label copy-button__label--success">
+        Copied!
+      </span>
+    </>
+  )}
 </button>
 
 <style scoped>
