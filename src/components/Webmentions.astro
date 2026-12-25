@@ -50,113 +50,109 @@ function formatDate(dateString: string) {
 }
 ---
 
-{
-  webmentions.length > 0 && (
-    <div class="webmentions">
-      <h3 class="webmentions-title">Webmentions</h3>
+{webmentions.length > 0 && (
+  <div class="webmentions">
+    <h3 class="webmentions-title">Webmentions</h3>
 
-      {(likes.length > 0 || reposts.length > 0) && (
-        <div class="webmentions-interactions">
-          {likes.length > 0 && (
-            <div class="interaction-group">
-              <span class="interaction-icon">❤️</span>
-              <span class="interaction-count">
-                {likes.length} {likes.length === 1 ? "like" : "likes"}
-              </span>
-              <div class="interaction-avatars">
-                {likes.slice(0, 10).map(function mapLikes(like) {
-                  return (
-                    like.author?.photo && (
-                      <img
-                        src={like.author.photo}
-                        alt={like.author.name || "Anonymous"}
-                        class="avatar"
-                        title={like.author.name}
-                      />
-                    )
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {reposts.length > 0 && (
-            <div class="interaction-group">
-              <span class="interaction-icon">🔄</span>
-              <span class="interaction-count">
-                {reposts.length} {reposts.length === 1 ? "repost" : "reposts"}
-              </span>
-              <div class="interaction-avatars">
-                {reposts.slice(0, 10).map(function mapReposts(repost) {
-                  return (
-                    repost.author?.photo && (
-                      <img
-                        src={repost.author.photo}
-                        alt={repost.author.name || "Anonymous"}
-                        class="avatar"
-                        title={repost.author.name}
-                      />
-                    )
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {(replies.length > 0 || mentions.length > 0) && (
-        <div class="webmentions-list">
-          {[...replies, ...mentions].map(function mapMentions(mention) {
-            return (
-              <div class="webmention-item">
-                <div class="webmention-header">
-                  {mention.author?.photo && (
+    {(likes.length > 0 || reposts.length > 0) && (
+      <div class="webmentions-interactions">
+        {likes.length > 0 && (
+          <div class="interaction-group">
+            <span class="interaction-icon">❤️</span>
+            <span class="interaction-count">
+              {likes.length} {likes.length === 1 ? "like" : "likes"}
+            </span>
+            <div class="interaction-avatars">
+              {likes.slice(0, 10).map(function mapLikes(like) {
+                return (
+                  like.author?.photo && (
                     <img
-                      src={mention.author.photo}
-                      alt={mention.author.name || "Anonymous"}
-                      class="webmention-avatar"
+                      src={like.author.photo}
+                      alt={like.author.name || "Anonymous"}
+                      class="avatar"
+                      title={like.author.name}
                     />
-                  )}
-                  <div class="webmention-meta">
-                    <div class="webmention-author">
-                      {mention.author?.url ? (
-                        <a
-                          href={mention.author.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {mention.author.name || "Anonymous"}
-                        </a>
-                      ) : (
-                        <span>{mention.author?.name || "Anonymous"}</span>
-                      )}
-                    </div>
-                    <div class="webmention-date">
+                  )
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {reposts.length > 0 && (
+          <div class="interaction-group">
+            <span class="interaction-icon">🔄</span>
+            <span class="interaction-count">
+              {reposts.length} {reposts.length === 1 ? "repost" : "reposts"}
+            </span>
+            <div class="interaction-avatars">
+              {reposts.slice(0, 10).map(function mapReposts(repost) {
+                return (
+                  repost.author?.photo && (
+                    <img
+                      src={repost.author.photo}
+                      alt={repost.author.name || "Anonymous"}
+                      class="avatar"
+                      title={repost.author.name}
+                    />
+                  )
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    )}
+
+    {(replies.length > 0 || mentions.length > 0) && (
+      <div class="webmentions-list">
+        {[...replies, ...mentions].map(function mapMentions(mention) {
+          return (
+            <div class="webmention-item">
+              <div class="webmention-header">
+                {mention.author?.photo && (
+                  <img
+                    src={mention.author.photo}
+                    alt={mention.author.name || "Anonymous"}
+                    class="webmention-avatar"
+                  />
+                )}
+                <div class="webmention-meta">
+                  <div class="webmention-author">
+                    {mention.author?.url ? (
                       <a
-                        href={mention.url}
+                        href={mention.author.url}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {formatDate(
-                          mention.published || mention["wm-received"],
-                        )}
+                        {mention.author.name || "Anonymous"}
                       </a>
-                    </div>
+                    ) : (
+                      <span>{mention.author?.name || "Anonymous"}</span>
+                    )}
+                  </div>
+                  <div class="webmention-date">
+                    <a
+                      href={mention.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {formatDate(mention.published || mention["wm-received"])}
+                    </a>
                   </div>
                 </div>
-
-                {mention.content?.text && (
-                  <div class="webmention-content">{mention.content.text}</div>
-                )}
               </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  )
-}
+
+              {mention.content?.text && (
+                <div class="webmention-content">{mention.content.text}</div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    )}
+  </div>
+)}
 
 <style scoped>
   .webmentions {

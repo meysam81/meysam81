@@ -19,18 +19,14 @@ var classes = [baseClasses, errorClasses, className].filter(Boolean).join(" ");
 ---
 
 <div class="flex flex-col gap-[var(--space-xs)]">
-  {
-    label && (
-      <label for={inputId} class="text-sm font-medium text-[var(--color-text)]">
-        {label}
-      </label>
-    )
-  }
+  {label && (
+    <label for={inputId} class="text-sm font-medium text-[var(--color-text)]">
+      {label}
+    </label>
+  )}
   <input id={inputId} class={classes} {...attrs} />
-  {
-    hint && !error && (
-      <span class="text-xs text-[var(--color-text-dim)]">{hint}</span>
-    )
-  }
+  {hint && !error && (
+    <span class="text-xs text-[var(--color-text-dim)]">{hint}</span>
+  )}
   {error && <span class="text-xs text-[var(--color-error)]">{error}</span>}
 </div>

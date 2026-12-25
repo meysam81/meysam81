@@ -29,18 +29,16 @@ if (faqs.length === 0) {
 <div class:list={["faq-accordion", className]}>
   <h2>{title}</h2>
 
-  {
-    faqs.map(function renderFAQ(faq) {
-      return (
-        <details class="faq-item">
-          <summary>{faq.question}</summary>
-          <div class="faq-answer">
-            <p>{faq.answer}</p>
-          </div>
-        </details>
-      );
-    })
-  }
+  {faqs.map(function renderFAQ(faq) {
+    return (
+      <details class="faq-item">
+        <summary>{faq.question}</summary>
+        <div class="faq-answer">
+          <p>{faq.answer}</p>
+        </div>
+      </details>
+    );
+  })}
 </div>
 
 <style>

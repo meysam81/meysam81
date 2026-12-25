@@ -22,17 +22,15 @@ var faqData = generateFAQStructuredData(tool.faqs);
   structuredData={structuredData}
   keywords={tool.keywords}
 >
-  {
-    faqData && (
-      <Fragment slot="head">
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={JSON.stringify(faqData)}
-        />
-      </Fragment>
-    )
-  }
+  {faqData && (
+    <Fragment slot="head">
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(faqData)}
+      />
+    </Fragment>
+  )}
 
   <!-- Tool Header -->
   <div class="tool-header">

@@ -120,17 +120,15 @@ var yamlSyntax = [
   structuredData={structuredData}
   keywords={tool.keywords}
 >
-  {
-    faqData && (
-      <Fragment slot="head">
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={JSON.stringify(faqData)}
-        />
-      </Fragment>
-    )
-  }
+  {faqData && (
+    <Fragment slot="head">
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(faqData)}
+      />
+    </Fragment>
+  )}
 
   <!-- Tool Header -->
   <div class="tool-header">
@@ -164,21 +162,19 @@ var yamlSyntax = [
             </tr>
           </thead>
           <tbody>
-            {
-              yamlSyntax.map(function renderSyntax(item) {
-                return (
-                  <tr>
-                    <td>
-                      <code>{item.syntax}</code>
-                    </td>
-                    <td>{item.description}</td>
-                    <td>
-                      <code class="example-code">{item.example}</code>
-                    </td>
-                  </tr>
-                );
-              })
-            }
+            {yamlSyntax.map(function renderSyntax(item) {
+              return (
+                <tr>
+                  <td>
+                    <code>{item.syntax}</code>
+                  </td>
+                  <td>{item.description}</td>
+                  <td>
+                    <code class="example-code">{item.example}</code>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -188,19 +184,17 @@ var yamlSyntax = [
     <div class="tool-card errors-section">
       <h2>Common YAML Errors & How to Fix Them</h2>
       <div class="errors-grid">
-        {
-          commonErrors.map(function renderError(error) {
-            return (
-              <div class="error-card">
-                <h3>{error.title}</h3>
-                <p class="error-description">{error.description}</p>
-                <p class="error-fix">
-                  <strong>Fix:</strong> {error.suggestion}
-                </p>
-              </div>
-            );
-          })
-        }
+        {commonErrors.map(function renderError(error) {
+          return (
+            <div class="error-card">
+              <h3>{error.title}</h3>
+              <p class="error-description">{error.description}</p>
+              <p class="error-fix">
+                <strong>Fix:</strong> {error.suggestion}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
 

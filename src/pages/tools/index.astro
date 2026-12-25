@@ -33,31 +33,27 @@ var structuredData = generateToolsIndexStructuredData();
   <section class="tools-grid">
     <div class="container">
       <div class="grid grid-cols-3 gap-8">
-        {
-          publishedTools.map(function renderTool(tool) {
-            return (
-              <ContentCard
-                title={tool.title}
-                description={tool.shortDescription}
-                url={"/tools/" + tool.slug}
-                badge={tool.badge}
-                linkText={"Use " + tool.title}
-              />
-            );
-          })
-        }
+        {publishedTools.map(function renderTool(tool) {
+          return (
+            <ContentCard
+              title={tool.title}
+              description={tool.shortDescription}
+              url={"/tools/" + tool.slug}
+              badge={tool.badge}
+              linkText={"Use " + tool.title}
+            />
+          );
+        })}
 
-        {
-          comingSoonTools.map(function renderComingSoon(tool) {
-            return (
-              <div class="card coming-soon">
-                <span class="badge">{tool.badge}</span>
-                <h3>{tool.title}</h3>
-                <p>{tool.description}</p>
-              </div>
-            );
-          })
-        }
+        {comingSoonTools.map(function renderComingSoon(tool) {
+          return (
+            <div class="card coming-soon">
+              <span class="badge">{tool.badge}</span>
+              <h3>{tool.title}</h3>
+              <p>{tool.description}</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>

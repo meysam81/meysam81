@@ -52,20 +52,18 @@ var allTags = getAllTags(publishedPosts);
       <TagsFilter tags={allTags} activeTag={tag} class="mb-xl" />
 
       <div class="grid grid-3">
-        {
-          posts.map(function mapPosts(post) {
-            var postSlug = getPostSlug(post);
-            return (
-              <ContentCard
-                title={post.data.title}
-                description={post.data.description}
-                url={"/blog/" + postSlug}
-                badge={formatDate(post.data.pubDate)}
-                linkText="Read Article"
-              />
-            );
-          })
-        }
+        {posts.map(function mapPosts(post) {
+          var postSlug = getPostSlug(post);
+          return (
+            <ContentCard
+              title={post.data.title}
+              description={post.data.description}
+              url={"/blog/" + postSlug}
+              badge={formatDate(post.data.pubDate)}
+              linkText="Read Article"
+            />
+          );
+        })}
       </div>
     </div>
   </section>

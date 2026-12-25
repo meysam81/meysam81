@@ -117,26 +117,22 @@ var extraStructuredData: object[] = structuredData
     <link rel="me" href="https://github.com/meysam81" />
 
     <!-- 12. Structured Data (JSON-LD) -->
-    {
-      !noDefaultStructuredData && (
+    {!noDefaultStructuredData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(defaultPersonStructuredData)}
+      />
+    )}
+    {extraStructuredData.map(function (item) {
+      return (
         <script
           is:inline
           type="application/ld+json"
-          set:html={JSON.stringify(defaultPersonStructuredData)}
+          set:html={JSON.stringify(item)}
         />
-      )
-    }
-    {
-      extraStructuredData.map(function (item) {
-        return (
-          <script
-            is:inline
-            type="application/ld+json"
-            set:html={JSON.stringify(item)}
-          />
-        );
-      })
-    }
+      );
+    })}
 
     <!-- 13. RSS & Alternate Links -->
     <link
@@ -145,16 +141,14 @@ var extraStructuredData: object[] = structuredData
       title="Meysam Azad - Shipping SaaS with DevOps Discipline"
       href="/rss.xml"
     />
-    {
-      markdownUrl && (
-        <link
-          rel="alternate"
-          type="text/markdown"
-          title="Markdown"
-          href={markdownUrl}
-        />
-      )
-    }
+    {markdownUrl && (
+      <link
+        rel="alternate"
+        type="text/markdown"
+        title="Markdown"
+        href={markdownUrl}
+      />
+    )}
 
     <!-- 14. Favicon & Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -223,7 +217,8 @@ var extraStructuredData: object[] = structuredData
       data-code="m9Chz179Udt3YeVXRHXyxWthr2A3vbLb"
       data-hit-endpoint="https://analytics.meysam.io/hit"
       data-event-endpoint="https://analytics.meysam.io/event"
-      data-session-endpoint="https://analytics.meysam.io/session"></script>
+      data-session-endpoint="https://analytics.meysam.io/session"
+    ></script>
   </body>
 </html>
 

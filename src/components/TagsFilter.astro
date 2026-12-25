@@ -26,18 +26,16 @@ if (tags.length === 0) {
     <a href="/blog" class:list={["tag-button", { active: !activeTag }]}>
       All Posts
     </a>
-    {
-      tags.map(function mapTags(tag) {
-        return (
-          <a
-            href={"/blog/tags/" + tag}
-            class:list={["tag-button", { active: tag === activeTag }]}
-          >
-            {tag}
-          </a>
-        );
-      })
-    }
+    {tags.map(function mapTags(tag) {
+      return (
+        <a
+          href={"/blog/tags/" + tag}
+          class:list={["tag-button", { active: tag === activeTag }]}
+        >
+          {tag}
+        </a>
+      );
+    })}
   </div>
 </div>
 
