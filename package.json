@@ -35,7 +35,7 @@
     "typescript": "^6.0.2",
     "vite": "^8.0.3",
     "vite-plugin-compression2": "^2.5.3",
-    "vite-plugin-pwa": "^1.2.0"
+    "vite-plugin-pwa": "^2.0.0"
   },
   "name": "meysam-io",
   "scripts": {
