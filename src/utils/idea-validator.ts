@@ -33,11 +33,7 @@ export interface Category {
 }
 
 export type CategoryId =
-  | "market"
-  | "problem"
-  | "solution"
-  | "distribution"
-  | "founder";
+  "market" | "problem" | "solution" | "distribution" | "founder";
 
 export type Answer = "yes" | "no" | "skip" | null;
 
