@@ -27,7 +27,7 @@
     "@tailwindcss/vite": "^4.2.2",
     "@vitejs/plugin-vue": "^6.0.5",
     "convert-svgs": "^1.0.5",
-    "esbuild": "^0.27.4",
+    "esbuild": "^0.28.0",
     "ky": "^2.0.0",
     "oxlint": "^1.57.0",
     "prettier": "^3.10.3",
